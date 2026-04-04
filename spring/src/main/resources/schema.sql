@@ -1,0 +1,21 @@
+/* Drop Tables */
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS todos;
+
+/* Create Tables */
+CREATE TABLE todos (
+  id INTEGER PRIMARY KEY AUTO_INCREMENT,
+  description VARCHAR(255),
+  deadline DATE,
+  done TINYINT(1),
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(255),
+  password VARCHAR(255),
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
