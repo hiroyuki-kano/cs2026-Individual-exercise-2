@@ -7,7 +7,7 @@ export const actions: Actions = {
         const description = data.get('description') as string;
         const deadline = data.get('deadline') as string;
 
-        const response = await fetch('http://localhost:3000/api/todos', {
+        const response = await fetch('/api/todos', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
