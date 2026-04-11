@@ -23,85 +23,87 @@
     });
 </script>
 
-<div class="todos-page">
-    <div class="header">
-        <h1 class="page-title">TODO一覧</h1>
-        <a href="/todos/new">
-            <button class="btn-new">新規TODO登録</button>
-        </a>
-    </div>
+{#if user.username}
+    <div class="todos-page">
+        <div class="header">
+            <h1 class="page-title">TODO一覧</h1>
+            <a href="/todos/new">
+                <button class="btn-new">新規TODO登録</button>
+            </a>
+        </div>
 
-    {#if todos.length === 0}
-        <p>TODOはありません</p>
-    {:else}
-        <div class="todo-list">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>説明</th>
-                        <th>作成日</th>
-                        <th>期限</th>
-                        <th>完了</th>
-                        <th>操作</th>
-                        <th>削除</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {#each todos as todo}
+        {#if todos.length === 0}
+            <p>TODOはありません</p>
+        {:else}
+            <div class="todo-list">
+                <table>
+                    <thead>
                         <tr>
-                            <td>{todo.id}</td>
-                            <td>{todo.description}</td>
-                            <td
-                                >{new Date(todo.createdAt).toLocaleString(
-                                    "ja-JP",
-                                )}</td
-                            >
-                            <td
-                                >{new Date(todo.deadline).toLocaleDateString(
-                                    "ja-JP",
-                                )}</td
-                            >
-                            <td>{todo.done ? "完了" : "未完了"}</td>
-                            <td>
-                                {#if todo.done}
-                                    -
-                                {:else}
+                            <th>ID</th>
+                            <th>説明</th>
+                            <th>作成日</th>
+                            <th>期限</th>
+                            <th>完了</th>
+                            <th>操作</th>
+                            <th>削除</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {#each todos as todo}
+                            <tr>
+                                <td>{todo.id}</td>
+                                <td>{todo.description}</td>
+                                <td
+                                    >{new Date(todo.createdAt).toLocaleString(
+                                        "ja-JP",
+                                    )}</td
+                                >
+                                <td
+                                    >{new Date(
+                                        todo.deadline,
+                                    ).toLocaleDateString("ja-JP")}</td
+                                >
+                                <td>{todo.done ? "完了" : "未完了"}</td>
+                                <td>
+                                    {#if todo.done}
+                                        -
+                                    {:else}
+                                        <button
+                                            class="btn-done"
+                                            onclick={async () => {
+                                                // completeTodo(todo.id);
+                                                // 以下のようにすれば、完了処理が失敗したときにエラーメッセージを表示できる
+                                                try {
+                                                    await completeTodo(todo.id);
+                                                } catch (e: any) {
+                                                    alert(e.message);
+                                                }
+                                            }}>完了</button
+                                        >
+                                    {/if}
+                                </td>
+                                <td>
                                     <button
-                                        class="btn-done"
+                                        class="btn-delete"
                                         onclick={async () => {
-                                            // completeTodo(todo.id);
-                                            // 以下のようにすれば、完了処理が失敗したときにエラーメッセージを表示できる
+                                            // deleteTodo(todo.id);
+                                            // 以下のようにすれば、削除処理が失敗したときにエラーメッセージを表示できる
                                             try {
-                                                await completeTodo(todo.id);
+                                                await deleteTodo(todo.id);
                                             } catch (e: any) {
                                                 alert(e.message);
                                             }
-                                        }}>完了</button
+                                        }}>削除</button
                                     >
-                                {/if}
-                            </td>
-                            <td>
-                                <button
-                                    class="btn-delete"
-                                    onclick={async () => {
-                                        // deleteTodo(todo.id);
-                                        // 以下のようにすれば、削除処理が失敗したときにエラーメッセージを表示できる
-                                        try {
-                                            await deleteTodo(todo.id);
-                                        } catch (e: any) {
-                                            alert(e.message);
-                                        }
-                                    }}>削除</button
-                                >
-                            </td>
-                        </tr>
-                    {/each}
-                </tbody>
-            </table>
-        </div>
-    {/if}
-</div>
+                                </td>
+                            </tr>
+                        {/each}
+                    </tbody>
+                </table>
+            </div>
+        {/if}
+    </div>
+{/if}
 
 <style>
     /* 一覧画面全体を包むコンテナ（横幅を100%にする） */
