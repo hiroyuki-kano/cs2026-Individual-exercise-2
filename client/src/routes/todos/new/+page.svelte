@@ -25,27 +25,29 @@
     };
 </script>
 
-<div class="new-todo-page">
-    <h1>新規TODO登録</h1>
+{#if user.username}
+    <div class="new-todo-page">
+        <h1>新規TODO登録</h1>
 
-    <div class="todo-form">
-        <form method="POST" use:enhance={customEnhance}>
-            <div>
-                <label for="description">説明：</label>
-                <input type="text" id="description" name="description" />
-            </div>
-            <div>
-                <label for="deadline">期限：</label>
-                <input type="date" id="deadline" name="deadline" />
-            </div>
-            <button class="btn-submit" type="submit">登録</button>
-        </form>
-    </div>
+        <div class="todo-form">
+            <form method="POST" use:enhance={customEnhance}>
+                <div>
+                    <label for="description">説明：</label>
+                    <input type="text" id="description" name="description" />
+                </div>
+                <div>
+                    <label for="deadline">期限：</label>
+                    <input type="date" id="deadline" name="deadline" />
+                </div>
+                <button class="btn-submit" type="submit">登録</button>
+            </form>
+        </div>
 
-    <div class="to-list">
-        <a href="/todos"><button class="btn-to-list">一覧に戻る</button></a>
+        <div class="to-list">
+            <a href="/todos"><button class="btn-to-list">一覧に戻る</button></a>
+        </div>
     </div>
-</div>
+{/if}
 
 <style>
     /* 新規登録ページ全体の大枠（最大幅800pxで、中央に配置） */
