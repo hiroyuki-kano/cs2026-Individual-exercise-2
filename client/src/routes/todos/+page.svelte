@@ -6,12 +6,21 @@
         completeTodo,
         deleteTodo,
     } from "$lib/stores/todoStore.svelte";
+    import { onMount } from "svelte";
+    import { user } from "$lib/stores/auth.svelte";
+    import { goto } from "$app/navigation";
 
     // load関数からの戻り値を受け取る
     const { data }: PageProps = $props();
 
-    // 受け取ったデータをストアにセットする
-    updateTodos(data.todos);
+    // 未ログインならログイン画面へリダイレクト、ログイン済みならTodo一覧データをストア内の状態変数にセット
+    onMount(() => {
+        if (!user.username) {
+            goto("/login");
+        } else {
+            updateTodos(data.todos);
+        }
+    });
 </script>
 
 <div class="todos-page">

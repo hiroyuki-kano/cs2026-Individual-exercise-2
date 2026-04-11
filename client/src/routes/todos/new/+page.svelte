@@ -1,7 +1,16 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
     import { goto } from "$app/navigation";
+    import { user } from "$lib/stores/auth.svelte";
     import type { SubmitFunction } from "@sveltejs/kit";
+    import { onMount } from "svelte";
+
+    // 未ログインならログイン画面へリダイレクト
+    onMount(() => {
+        if (!user.username) {
+            goto("/login");
+        }
+    });
 
     const customEnhance: SubmitFunction = () => {
         return async ({ result, update }) => {
